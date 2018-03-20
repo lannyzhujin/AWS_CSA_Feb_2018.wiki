@@ -47,4 +47,12 @@
 
 ## Specify a password policy as well as manage MFA requirements on a per user basis
 
+## STS Security Token Service 
+  
+ - Short term, temp credentials
+ - Valid for minutes ~ hours, then expire
+ - When request via STS **API call**, credentials are returned with:
+    - Security Token
+    - An Access Key ID
+    - A Secret Access Key
 
