@@ -17,3 +17,13 @@ It validates an examinee's ability to:
  - An understanding of the AWS global infrastructure
  - An understanding of network technologies as they relate to AWS
  - An understanding of security features and tools that AWS provides and how they relate to traditional services
+
+**How to prepare the exam (by linuxacademy)**
+ - Watch and follow along with all video lesson
+ - Complete every Live Lab (at least once)
+ - Pass every section quiz (strive for 100%)
+ - Pass the final (practice) exam a total of three times
+ - Memorize the instructor notecard deck (or create and memorize your own)
+ - Read the provided **AWS whitepapers** (this should not be overlooked)
+ - Use the Orion Papers for review and study
+ - Participate in the Linux Academy Community or start/participate in a study group 
