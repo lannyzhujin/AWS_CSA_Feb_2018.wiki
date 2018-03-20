@@ -11,6 +11,8 @@
 
 ## Groups
 
+ - Assign IAM policies to 1+ user at a time.
+
 ## Roles
 
 ## Policies
