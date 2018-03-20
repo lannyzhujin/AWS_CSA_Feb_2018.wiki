@@ -21,8 +21,8 @@
  - Application code running on an EC2 instance that needs to perform actions on AWS resources
  - An AWS service that needs to act on resources in your account to provide its features
  - Users from a corporate directory who use identity federation with SAML
-
  - An EC2 instance can only have ONE role attached at a time.
+ - You can assign a role to EC2 when creation or change it after creation.
 
 ## Policies
 
