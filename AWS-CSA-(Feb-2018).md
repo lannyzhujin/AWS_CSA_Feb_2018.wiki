@@ -2,7 +2,7 @@
 
 ---
 
-##AWS Essential
+## AWS Essential
 
 [00. AWS overview](https://github.com/lannyzhujin/AWS_CSA_Feb_2018/blob/master/AWS_Essentials/00.Essential.md)
 
