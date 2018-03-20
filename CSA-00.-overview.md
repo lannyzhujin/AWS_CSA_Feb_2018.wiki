@@ -27,3 +27,5 @@ It validates an examinee's ability to:
  - Read the provided **AWS whitepapers** (this should not be overlooked)
  - Use the Orion Papers for review and study
  - Participate in the Linux Academy Community or start/participate in a study group 
+
+## [https://labfiles.linuxacademy.com/aws-csa/orionpapers.html](The Orion Papers)
