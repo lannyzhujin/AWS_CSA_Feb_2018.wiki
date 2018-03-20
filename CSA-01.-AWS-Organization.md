@@ -1,4 +1,4 @@
-AWS account
+### AWS account
  - Root account
 
     Always create user with admin privilege for daily work rather than use root account itself
@@ -17,6 +17,7 @@ AWS CLI
     API calls need API key configuration
 
 ---
+### AWS physical & networking layer 
 
 AWS region
 
