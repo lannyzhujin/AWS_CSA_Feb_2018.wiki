@@ -1,5 +1,7 @@
 # IAM
 
+![](https://github.com/lannyzhujin/AWS_CSA_Feb_2018/blob/master/AWS_CSA-Associate/img/IAM.PNG)
+
 ## Users
 
  - **non-explicit deny rule**
@@ -14,6 +16,13 @@
  - Assign IAM policies to 1+ user at a time.
 
 ## Roles
+
+ - IAM user in another account
+ - Application code running on an EC2 instance that needs to perform actions on AWS resources
+ - An AWS service that needs to act on resources in your account to provide its features
+ - Users from a corporate directory who use identity federation with SAML
+
+ - An EC2 instance can only have ONE role attached at a time.
 
 ## Policies
 
