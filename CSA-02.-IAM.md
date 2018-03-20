@@ -2,9 +2,12 @@
 
 ## Users
 
- - non-explicit deny rule
+ - **non-explicit deny rule**
  - **Best Practice** is to login and do daily work as IAM user - NOT as the root user
  - **Principle of Least Privilege**
+ - Unique access credentials, DO NOT share
+ - Credentials should NEVER be stored on EC2 instance
+ - MFA can be on a per user bases
 
 ## Groups
 
