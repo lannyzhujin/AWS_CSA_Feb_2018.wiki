@@ -90,3 +90,27 @@
      - Guests can run on host hardware that does not have explicit support for virtualization, but they cannot take advantage of special hardware extensions such as enhanced networking or GPU processing.
      - Historically, PV guests had better performance than HVM guests in many cases, but because of enhancements in HVM virtualization and the availability of PV drivers for HVM AMIs, this is no longer true. 
 
+# EC2 Instance Type
+## EC2 Instance Type: 
+ 
+ - Instances Types describe the "hardware" components that an EC2 instance will run on:
+     - Compute power (processor/vCPU)
+     - Memory (ram)
+     - Storage Options/optimization (hard drive)
+     - Network Performance (bandwidth) 
+
+ - As an architect, it's important to use the proper instance type to handle your application's workload. 
+
+ - There is a collection of preconfigured instance types that are grouped into families and types that you can choose from: 
+
+TYPE | FAMILY |	Notes
+-----|--------|-------
+ t2 | General Purpose | "Burstable" performance instances
+ m3 | General Purpose | Nice Balance
+c3/c4 | Compute Optimized  | For high traffic front end fleets, web servers
+d2 | Storage Optimized | For large-scale data warehouse or parallel file systems
+ i2 | Storage Optimized | For large-scale data warehouse or parallel file systems
+ g2 | GPU Optimized | For machine learning, high performance databases, rendering 
+ p2 | GPU Optimized | For machine learning, high performance databases, rendering
+r3/r4 |Memory Optimized | For databases, memcached, large deployments of enterprise applications 
+xl | Memory Optimized | For databases, memcached, large deployments of enterprise applications
