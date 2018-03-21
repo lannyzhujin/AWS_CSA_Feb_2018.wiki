@@ -68,7 +68,7 @@ Internet Gateway rules and details you need to know:
 
 # Route Tables
 
-    "A route table contains a set of rules, called routes, that are used to determine where network traffic is directed." 
+"A route table contains a set of rules, called routes, that are used to determine where network traffic is directed." 
 
 - Amazon web Services 
  - A route table's rules are comprised of two main components:
