@@ -45,6 +45,25 @@
 
 ## API Keys
 
+IAM API Keys: 
+ - API Access Keys are required to make programmatic calls to AWS from the: 
+   - AWS Command Line Interface (CLI)
+   - Tools for Windows PowerShell
+   - AWS SDKs
+   - Direct HTTP calls using the APIs for individual AWS services. 
+
+For Example:
+  -  API credentials are user by developers, working from an on-premise network, for CLI access. 
+
+Important API Access Key Facts:
+ - API Keys are only available ONE time, when a new user is created OR when you reissue a new set of keys.
+ - AWS will NOT regenerate the same set of access keys.
+ - In order for API credentials to work, they must be assocaited with a USER.
+ - Roles does not have API credentials.
+ - In the AWS console you can only see the Access Key ID - never the sSecret Key ID
+ - If you require new API credentials - you must deactivate the current set and generate new one
+ - NEVER create or store API keys on an EC2 instance. 
+
 ## Specify a password policy as well as manage MFA requirements on a per user basis
 
 ## STS Security Token Service 
