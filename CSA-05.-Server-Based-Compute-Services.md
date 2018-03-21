@@ -7,7 +7,7 @@
  - An EC2 virtual server is known as an "instance" and can be made up of different instance types and sizes.
  - The virtual servers can run different operating systems, but most commonly run a flavor of Linux or Windows. 
 
-Instance Configuration:
+### Instance Configuration:
  - EC2 instances are designed to mimic traditional on-premise servers, but with the ability to be commissioned and decommissioned on-demand for easy scalability and elasticity.
  - EC2 instances are primarily comprised of the follow components:
  - Amazon Machine Image (AMI): The operating system (and other settings).
@@ -17,7 +17,7 @@ Instance Configuration:
      - Elastic Block Store (EBS) - which is "network persistent storage"
      - Instance Store - which is "ephemeral storage" 
 
-Other Important EC2 Facts:
+### Other Important EC2 Facts:
  - A security group must be assigned to an instance during the creation process.
  - Each instance must be placed into an existing VPC, availability zone and subnet.
  - Automated (bootstrapping) custom launch commands can be passed into the instance during launch via "user-data" scripts.
