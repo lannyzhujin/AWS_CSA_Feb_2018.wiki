@@ -26,8 +26,9 @@
  - Ability to configure an internet gateway to provide a route to the internet for resources launched inside the VPC. 
  - Ability to create a layered network of resources. 
  - Ability to extend your on-premise network into the cloud with VPN/VPG and an IPsec VPN tunnel. 
- - Layered Security: • Instance level Security Groups (firewall on the instance level)
- - Subnet level network ACLs (firewall on the subnet level) 
+ - Layered Security:
+     - Instance level Security Groups (firewall on the instance level)
+     - Subnet level network ACLs (firewall on the subnet level) 
 
 ### The Default VPC: 
  - The default VPC is the VPC that comes preconfigured in your AWS account when it is first created.
@@ -47,3 +48,37 @@ internet gateway attached to a VPC at a time)
  - 500 security groups per VPC
  - 50 rules per security group
  - 5 security groups per network interface (security groups although generally referred to as being on the on the instance level are technically on the VPC level) 
+
+# IGW
+
+## Internet Gateway:  
+ - Is a VPC component that allows communication between instances in your VPC and the Internet.
+ - Is a horizontally scaled, redundant and highly available.
+ - It imposes no availability risks or bandwidth constraints on your network traffic.
+ - Provides NAT translation for instances that have a public IP addresses assigned (public IP to private IP). 
+
+NOTE: Your "default" VPC already has an IGW attached. 
+
+Internet Gateway rules and details you need to know:
+ - Only 1 IGW can be attached to a VPC at a time.
+ - An IGW cannot be detached from a VPC while there are active AWS resources in the VPC (such as an EC2 instance or RDS Database)
+ - An IGW must be attached to a VPC if the resources inside the VPC need to connect to resources via the open internet. 
+
+"To enable access to or from the internet for instances in a VPC subnet, you must attach an Internet gateway to your VPC, ensure that your subnet's route table points to the Internet Gateway, ensure that instances in your subnet have a public IP address or Elastic IP address, and ensure that your network access control and security group rules allow the relevant traffic to and from your instance"— AWS 
+
+# Route Tables
+
+    "A route table contains a set of rules, called routes, that are used to determine where network traffic is directed." 
+
+- Amazon web Services 
+ - A route table's rules are comprised of two main components:
+     - Destination: The CIDR block range of the target (where the data is routed to).
+     - Target: A name identifier of where the data is being routed to. 
+ - By default, all subnets traffic is allowed to each other available subnet within your VPC which is called the local route.
+ - You cannot modify the local route 
+ - Unlike an IGW, you can have multiple "active" route tables in a VPC
+ - You cannot delete a route table if it has "dependancies" (associated subnets) 
+Best practice is to leave the default route table and create a new route table when new routes are needed for specific subnets. 
+
+NOTE: The "default" VPC already has a "main" route table. 
+
