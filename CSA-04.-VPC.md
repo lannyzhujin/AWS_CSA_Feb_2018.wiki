@@ -82,3 +82,19 @@ Best practice is to leave the default route table and create a new route table w
 
 NOTE: The "default" VPC already has a "main" route table. 
 
+#Subnets
+  
+"When you create a VPC, it spans all of the Availability Zones in the region. After creating a VPC, you can add one or more subnets in each Availability Zone. Each subnet must reside entirely within one Availability Zone and cannot span zones." -Amazon Web Services 
+
+ - Subnets MUST be associated with a route table.
+ - A PUBLIC subnet HAS a route to the Internet.
+     - It is associated with a route table that has an IGW attached.
+ - A PRIVATE subnet does **NOT** have a route to the Internet.
+     - It is associated with a route table that does NOT have an IGW attached. 
+ - Instances launched into a private subnet can't communicate with the internet.
+ - This creates a higher level of security, but it creates a limitation of an instance not being able to download software and/or updates.
+ - This issue is solved by routing traffic through a NAT instance. 
+ - By default all subnets traffic is allowed to each other available subnet within via the local target in the route table.
+ - A subnet is located in one specific availability zone, and does not span AZs. 
+
+NOTE: The "default" VPC already has subnets created and associated with a route table. 
