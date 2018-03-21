@@ -120,5 +120,5 @@ Security Groups:
  - However, security groups are security for the instance level (as opposed to the subnet level with ALCs).
  - In addition, the way allow/deny "rules" work are different from ACLs:
      - Security groups support only allow rules. 
-     - They are stateful: so return traffic requests are allowed regardless of rules.
+     - They are **stateful**: so return traffic requests are allowed regardless of rules.
      - All rules are evaluated before deciding to allow traffic. 
