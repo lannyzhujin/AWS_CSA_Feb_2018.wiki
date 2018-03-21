@@ -103,7 +103,7 @@ NOTE: The "default" VPC already has subnets created and associated with a route 
 Network Access Control List (ACLs) Essentials:  
  - ACLs Operate at the network/subnet level.
  - They support allow AND deny rules for traffic traveling into or out of a subnet.
- - They are stateless: so return traffic must be allowed through an outbound rule. 
+ - They are **stateless**: so return traffic must be allowed through an outbound rule. 
  - They process rules in number order when deciding whether to allow traffic.
  - Rules are evaluated in order, starting with the lowest rule number- for example:
      - If traffic is denied at a lower rule number and allowed at a higher rule number, the allow rule will be ignored and the traffic will be denied.
@@ -112,3 +112,13 @@ Network Access Control List (ACLs) Essentials:
  - Best practice to increment numbers by 10 so if you have to place in a rule in a certain order it does not create an issue 
 
 NOTE: Your "default" VPC already has a NACL and it is associated with the default subnets. 
+
+# Security Group
+
+Security Groups:  
+ - Security groups are very similar to NACLs in that they allow/deny traffic.
+ - However, security groups are security for the instance level (as opposed to the subnet level with ALCs).
+ - In addition, the way allow/deny "rules" work are different from ACLs:
+     - Security groups support only allow rules. 
+     - They are stateful: so return traffic requests are allowed regardless of rules.
+     - All rules are evaluated before deciding to allow traffic. 
