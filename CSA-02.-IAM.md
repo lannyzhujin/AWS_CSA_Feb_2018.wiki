@@ -48,11 +48,24 @@
 ## Specify a password policy as well as manage MFA requirements on a per user basis
 
 ## STS Security Token Service 
-  
+Overview  
  - **Short term**, **temporary** credentials
  - Valid for minutes ~ hours, then expire
  - When request via STS **API call**, credentials are returned with:
     - Security Token
     - An Access Key ID
     - A Secret Access Key
+
+Benefits:
+ - No distributing or embedding long-term AWS security credentials in App
+ - Grant access to AWS resource without an IAM identity
+ - Credentials are temp, no need to rotate or revoke 
+
+When to use STS
+ - Identity Federation:
+     - Enterprise identity federation
+           STS support SAML (Security Assertion Markup Language) which allow Microsoft Active Directory
+     - Web identity federation (3rd party identity providers, i.e. Facebook, Google, Amazon)
+ - Roles for Cross-Account Access
+ - Role for Amazon EC2 (and other AWS services)
 
