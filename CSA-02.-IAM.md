@@ -49,7 +49,7 @@
 
 ## STS Security Token Service 
   
- - Short term, temp credentials
+ - Short term, temporary credentials
  - Valid for minutes ~ hours, then expire
  - When request via STS **API call**, credentials are returned with:
     - Security Token
