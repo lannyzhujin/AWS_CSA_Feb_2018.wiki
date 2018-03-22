@@ -51,6 +51,81 @@
      - A provisioned instances **automatically terminate when the spot price is greater than your bid price**.
      - Bid on unused EC2 instances for "non production applications". 
 
+## EC2 Instance Type: 
+ 
+ - Instances Types describe the "hardware" components that an EC2 instance will run on:
+     - Compute power (processor/vCPU)
+     - Memory (ram)
+     - Storage Options/optimization (hard drive)
+     - Network Performance (bandwidth) 
+
+ - As an architect, it's important to use the proper instance type to handle your application's workload. 
+
+ - There is a collection of preconfigured instance types that are grouped into families and types that you can choose from: 
+
+TYPE | FAMILY |	Notes
+-----|--------|-------
+ t2 | General Purpose | "Burstable" performance instances
+ m3 | General Purpose | Nice Balance
+c3/c4 | Compute Optimized  | For high traffic front end fleets, web servers
+d2 | Storage Optimized | For large-scale data warehouse or parallel file systems
+ i2 | Storage Optimized | For large-scale data warehouse or parallel file systems
+ g2 | GPU Optimized | For machine learning, high performance databases, rendering 
+ p2 | GPU Optimized | For machine learning, high performance databases, rendering
+r3/r4 |Memory Optimized | For databases, memcached, large deployments of enterprise applications 
+xl | Memory Optimized | For databases, memcached, large deployments of enterprise applications
+
+## EBS
+### EC2 Elastic Block Store (EBS) Basics:  
+
+ - EBS volumes are **persistent**, meaning that they can live beyond the life of the EC2 instance they are attached to.
+ - EBS backed volumes are **network attached storage**, meaning they can be attached/detached to or from various EC2 instances.
+ - However, they can only be attached to ONE EC2 instance at a time.
+ - EBS volumes have the benefit of being backed up into a snapshot - which can later be restored into a new EBS volume. 
+
+### EBS Performance:
+ - EBS volumes measure input/output operations in IOPS:
+     - IOPS are input/output operations per second
+     - AWS measures IOPS in **256KB chunks** (or smaller)
+     - Operations that are greater than 256KB are separated into individual 256KB chunks
+     - For example, A 512KB operation would count as 2 IOPS
+ - The type of EBS volume you specify greatly influences the I/O performance (IOPS ) your device will receive.
+ - It is important as architects to understand if your application requires more (or less) I/O when selecting an EBS volume.
+ - Even volumes with **"provisioned IOPS"** may not produce the performance you expect. If this is the case, an EBS optimized instance type is required, which prioritizes EBS traffic. 
+
+### Initializing EBS Volumes:
+ - New EBS volumes no longer need to be "pre-warmed".
+ - **New** volumes will receive their maximum performance at the moment they are created.
+ - Volumes created from an EBS snapshot must be **initialized**.
+ - Initializing occurs the first time a storage block on the volume is read - and the performance impact can be impacted by up to 50%.
+ - You can avoid this impact in production environments by manually reading all the blocks. 
+
+### EBS Types
+EC2 Elastic Block Store Volumes: 
+**General Purpose SSD:**
+ - Use for dev/test environments and smaller DB instances
+ - Performance of 3 IOPS/GiB of storage size (burstable with baseline performance)
+ - Volume size of 1GiB to 16TiB
+ - Considerations when using T2 instances with SSD root volumes (burstable vs. baseline performance) 
+
+**Provisioned IOPS SSD:**
+ - Used for mission critical applications that require sustained IOPS performance
+ - Large database workloads
+ - Volume size of 4GiB to 16TiB
+ - Performs at provisioned level and can provision up to 20,000 IOPS per volume 
+
+**Magnetic:**
+ - Low storage cost
+ - Used for workloads where performance is not important or data is infrequently accessed
+ - Volume size of Min 1GiB Max 1 TiB 
+
+### EC2 Instance Store Volumes: 
+ - Instance-store volumes are virtual devices whose underlying hardware is physically attached to the host computer that is running the instance. 
+ - Instance store volumes are considered ephemeral data, meaning the data on the volumes only exists for the duration of the life of the instance.
+ - Once the instance is "stopped" or "shutdown" the data is erased.
+ - The instance can be rebooted and still maintain its ephemeral data. 
+
+
 ## IP address
 
 ### Private IP Address:
@@ -89,7 +164,6 @@
      - **curl http://169.254.169.254/latest/user-data (displays bootstrapping commands)**
      - **curl http://169.254.169.254/latest/meta-data (displays AMI, instance type, etc)**
 
-
 # AMI
 ## Amazon Machine Images (AMIs):  
  - A preconfigured package (template) required to launch and EC2 instance; includes an:
@@ -110,15 +184,15 @@
  - My AMIs:
      - AMIs that you create yourself 
 
-## Virtualization
-### Virtualization: 
+# Virtualization
+## Virtualization: 
 
  - Virtualization is the process of creating a "virtual" version of something rather than the actual version of that thing.
  - In AWS EC2, virtualization refers to using a "portion" of a server's computing power and storage to setup and run an operating system.
  - Virtualization for EC2 is run using the Xen Hypervisor software.
  - The maintenance of the physical AWS server and the Xen Hypervisor is handled by AWS. 
 
-### Linux AMI Virtualization Types: 
+## Linux AMI Virtualization Types: 
 
  - HVM AM Is (Hardware Virtual Machine):
      - This virtualization type provides the ability to run an operating system directly on top of a virtual machine without any modification, as if it were run on the bare-metal hardware.
@@ -129,27 +203,3 @@
      - Guests can run on host hardware that does not have explicit support for virtualization, but they cannot take advantage of special hardware extensions such as enhanced networking or GPU processing.
      - Historically, PV guests had better performance than HVM guests in many cases, but because of enhancements in HVM virtualization and the availability of PV drivers for HVM AMIs, this is no longer true. 
 
-# EC2 Instance Type
-## EC2 Instance Type: 
- 
- - Instances Types describe the "hardware" components that an EC2 instance will run on:
-     - Compute power (processor/vCPU)
-     - Memory (ram)
-     - Storage Options/optimization (hard drive)
-     - Network Performance (bandwidth) 
-
- - As an architect, it's important to use the proper instance type to handle your application's workload. 
-
- - There is a collection of preconfigured instance types that are grouped into families and types that you can choose from: 
-
-TYPE | FAMILY |	Notes
------|--------|-------
- t2 | General Purpose | "Burstable" performance instances
- m3 | General Purpose | Nice Balance
-c3/c4 | Compute Optimized  | For high traffic front end fleets, web servers
-d2 | Storage Optimized | For large-scale data warehouse or parallel file systems
- i2 | Storage Optimized | For large-scale data warehouse or parallel file systems
- g2 | GPU Optimized | For machine learning, high performance databases, rendering 
- p2 | GPU Optimized | For machine learning, high performance databases, rendering
-r3/r4 |Memory Optimized | For databases, memcached, large deployments of enterprise applications 
-xl | Memory Optimized | For databases, memcached, large deployments of enterprise applications
