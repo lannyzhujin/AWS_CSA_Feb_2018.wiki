@@ -125,6 +125,19 @@ EC2 Elastic Block Store Volumes:
  - Once the instance is "stopped" or "shutdown" the data is erased.
  - The instance can be rebooted and still maintain its ephemeral data. 
 
+## EBS Snapshots:  
+ - Snapshots are point-in-time backups of EBS volumes that are stored in S3. 
+
+### Snapshot properties:
+ - Snapshots are incremental in nature.
+ - A snapshot only stores the changes since the most recent snapshot, thus reducing costs (by only having to pay for storage for the "incremental changes" between snapshots).
+ - However, if the "original" snapshot is deleted, all data is still available in all the other snapshots.
+ - Even though snapshot storage only charges you for the amount of incremental data in each snapshot all prior data is still there.
+ - Snapshots can be used to create fully restored EBS volumes 
+
+### A few other important snapshot notes:
+ - Frequent snapshots of your data increases data durability - so highly recommended.
+ - When a snapshot is being taken against the EBS volume, it can degrade performance so snapshots should occur during non-production or non-peak load hours. 
 
 ## IP address
 
@@ -205,3 +218,23 @@ EC2 Elastic Block Store Volumes:
      - Guests can run on host hardware that does not have explicit support for virtualization, but they cannot take advantage of special hardware extensions such as enhanced networking or GPU processing.
      - Historically, PV guests had better performance than HVM guests in many cases, but because of enhancements in HVM virtualization and the availability of PV drivers for HVM AMIs, this is no longer true. 
 
+# EC2 Placement Groups:  
+ - A placement group is a cluster of instances within the same availability zone.
+ - Used for applications that require an extremely low latency network between them.
+ - AWS attempts to place all the instances as close as physically possible in the data center to reduce latency.
+ - Instances within a placement group have a low-latency, 10 Gbps network connection between them.
+ - Instances that are in the placement group need to have enhanced networking in order to maximize placement groups. 
+
+## Troubleshooting Placement Groups:
+ - If an instance in a placement group is stopped, once it is started again it will continue to be a member of the placement group.
+ - It is suggested to launch all the required instances within a placement group in a single request, and that the same instance type is used for all instances within the placement group.
+ - It is possible, if more instances are added at a later time to the placement group OR if a placement group instance is stopped and started again, to receive an "insufficient capacity error".
+ - Resolve the capacity error by stopping all instances in the member group and attempting to start them again. 
+
+## Important facts about Placement Groups:
+ - Instances not originally launched/created in the placement group cannot be moved into the placement group.
+ - Placement groups cannot be merged together.
+ - A placement group cannot span multiple availability zones.
+ - Placement group names must be unique within your own AWS account.
+ - Placement groups can be "connected".
+ - Instances must have 10 gigabit network speeds in order to take advantage of placement groups (proper instance type). 
