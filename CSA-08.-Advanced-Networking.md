@@ -139,3 +139,11 @@
  - Enable Access Logs to Amazon S3 (found under "attributes") 
 ### Unable to add instances from a specific subnet to the ELB
  - Most likely the subnet that the instance lives in has not been added to the ELBs configuration. 
+
+## Auto Scaling Troubleshooting:  
+### An Auto Scaled instance continues to start and stop (or create/terminate) in short intervals
+ - The scale-up and scale-down thresholds may be too close to each other. Either raise the scale-up threshold or lower the scale-down threshold. 
+### Auto Scaling does not occur even though scaling policies are configured correctly
+ - The "max" number of instances set in the auto scaling group may have been reached. 
+
+Please note: that there are more troubleshooting considerations that are outside the scope of the AWS CSA. However, they are covered in the AWS SysOps Certification and training course at the Linux Academy. 
