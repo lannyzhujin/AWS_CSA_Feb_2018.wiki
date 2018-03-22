@@ -89,27 +89,22 @@
  - However, questions about them may still appear on the exam. 
 
 # Trouble Shooting
+
 ## EC2 Troubleshooting:  
 ### Connectivity issues to an EC2 instance
  - Correct ports on the security group are may not be open. 
-
 ### Cannot attach and EBS volume to an EC2 instance
  - EBS volumes must live in the same availability zone as the EC2 instance they are to be attached to.
  - You can create a snapshot from the volume and launch the volume in the correct availability zone. 
-
 ### Cannot launch additional instances
  - You have probably reached the EC2 limit and need to contact AWS to increase limit. 
-
 ### Unable to download package updates
  - The EC2 instance may not have a public/Elastic IP address, and/or does not belong to a public subnet. 
-
 ### Applications seeming to slow down on T2 micro instances
  - T2 micro instances utilize CPU credits (for "burstable" processing), so chances are your application is using too much processing power and needs a larger instance or different instance type. 
-
 ### AMI unavailable in other regions
  - AMI's are only available in the regions that they are created.
  - An AMI can be copied to another region but will receive a new AMI id.
-
 ### "Capacity error" when attempting to launch an instance in a placement group
  - Start and stop all the instances in the placement group (AWS tries to locate them as close as possible). 
 
@@ -118,24 +113,17 @@
  - Modify the Auto-Assign Public IP setting on the subnet. 
 ### NAT Gateway is configured but instances inside a private subnet still cannot download packages
  - Need to add 0.0.0.0/0 route to the NAT gateway on the route table for private subnets. 
-
 ### Traffic is not making it to the instances even though security group rules are correct
  - Check the Network Access Control Lists to ensure the proper ports from the proper sources are open. (also check you IGW and route table settings) 
-
 ### Error when attempting to attach multiple internet gateways to a VPC
  - Only one Internet gateway can be attached to a VPC at any given time. 
-
 ### Error when attempting to attach multiple Virtual Private gateways to a VPC
  - Only one Virtual Private Gateway can be attached to a VPC at any given time.
- 
 ### VPC Security group (for EC2 instances) does not have enough rules for the required application
  - Assign the EC2 instance to multiple security groups. 
-
 ### Cannot SSH/communicate with resources inside of a private subnet
  - Either you have not setup a VPN, or you have not connected to an EC2 instance (Bastion host) within the VPC to launch a connection from. 
-
 ### Successful site-to-site VPN connection but unable to access extended resources
  - Need to add on-premise routes to the Virtual Private Gateway route table. 
-
 ### Failure to create a VPC peering connection between two VPC's in different regions
  - Peering connections can only be created between two VPC's in the same region. 
