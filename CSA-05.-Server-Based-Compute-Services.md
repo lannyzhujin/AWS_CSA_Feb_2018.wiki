@@ -154,10 +154,11 @@ EC2 Elastic Block Store Volumes:
  • A step/section during the EC2 instance creation process where you can include your own custom commands via a script (i.e. a bash script) 
 • Here is an example of a bash script that will automate the process of updating the yum package installer, install Apache Web Server, and start the Apache service. 
 
-` #!/bin/bash`<br>
-` yum update -y`<br>
-` yum install -y httpd`<br>
-` service httpd start`<br>
+``` #!/bin/bash
+ yum update -y
+ yum install -y httpd
+ service httpd start
+```
 
 ### Viewing User-Data & Instance Meta-Data: 
  - When logged into an EC2 instance, you can view the instance user-data used during creation, or meta-data by executing one of the the following commands:
