@@ -1,5 +1,7 @@
 # High Available & Fault Tolerant VPC Networking
 
+![](https://github.com/lannyzhujin/AWS_CSA_Feb_2018/blob/master/AWS_CSA-Associate/img/High-Available-Fault-Tolerant-VPC.PNG)
+
 ## Elastic Load Balancer (ELB) Essentials:  
  - **Load balancing** (as a concept) is a common method used for distributing incoming traffic among servers.
  - An Elastic Load Balancer is an EC2 service that automates the process of distributing incoming traffic (evenly) to all the instances that are assocaited with the ELB.
@@ -7,8 +9,26 @@
      - This allows for highly availability and fault tolerant architecture.
  - Elastic load balancing should be paired with **Auto Scaling** to enhance high availability and fault tolerance, AND allow for automated scalability and elasticity.
  - An ELB has it's own DNS record set that allows for direct access from the open internet access. 
+ - [Comparision of ELB products](https://amazonaws-china.com/elasticloadbalancing/details/#compare)
 
-## Other important ELB facts:
+### Classic ELB:  
+ - A "classic" elastic load balancer is designed for simple balancing of traffic to multiple EC2 instances.
+ - There are no granular routing "rules" - all instances get routed to evenly, and no special routing request can be made based on specific content request from the user.
+ - Classic load balancing is best used when all instances (that are being served traffic) contain the same data. 
+
+### Application Elastic Load Balancer: 
+ - Lay 7 load balancer
+ - An "Application" elastic load balancer is designed for complex balancing of traffic to multiple EC2 instances using Content-based "rules".
+ - Content-based rules (setup on the listener) can be configured using:
+     - Host-based rules: Route traffic based on the host field of the HTTP header
+     - Path-based rules: Route traffic based on the ULR path of the HTTP header
+     - This Allows you to structure your application as smaller services, and even monitor/auto-scale based on traffic to specific "target groups".
+ - An Application ELB also supports ECS Containers, HTTPS, HTTP/2, WebSockets, Access Logs, Sticky Sessions, and AWS WAF (Web Application Firewall). 
+
+### Network ELB
+ - Lay 4 load balancer
+
+### Other important ELB facts:
  - When used within a VPC, and ELB can act as an **internal** load balancer and load balance to internal EC2 instances on private subnets (as often done with multi-tier applications).
  - ELBs will automatically stop serving traffic to an instance that becomes unhealthy (via health checks).
  - An ELB can help reduce compute power on an EC2 instance by allowing for an SSL certificate to be applied directly to the elastic load balancer. 
