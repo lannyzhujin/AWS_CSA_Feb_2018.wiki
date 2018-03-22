@@ -25,6 +25,7 @@
      - Host-based rules: Route traffic based on the host field of the HTTP header
      - Path-based rules: Route traffic based on the ULR path of the HTTP header
      - This Allows you to structure your application as smaller services, and even monitor/auto-scale based on traffic to specific "target groups".
+ - Target Group - Each target group is used to route requests to one or more registered targets.
  - An Application ELB also supports ECS Containers, HTTPS, HTTP/2, WebSockets, Access Logs, Sticky Sessions, and AWS WAF (Web Application Firewall). 
 
 ### Network ELB
@@ -36,7 +37,6 @@
  - Support for routing requests to multiple applications on a single EC2 instance. You can register each instance or IP address with the same target group using multiple ports.
  - Support for containerized applications. Amazon Elastic Container Service (Amazon ECS) can select an unused port when scheduling a task and register the task with a target group using this port. This enables you to make efficient use of your clusters.
  - Support for monitoring the health of each service independently, as health checks are defined at the target group level and many Amazon CloudWatch metrics are reported at the target group level. Attaching a target group to an Auto Scaling group enables you to scale each service dynamically based on demand.
-
 
 ### Other important ELB facts:
  - When used within a VPC, and ELB can act as an **internal** load balancer and load balance to internal EC2 instances on private subnets (as often done with multi-tier applications).
