@@ -147,14 +147,15 @@ EC2 Elastic Block Store Volumes:
 
 ## Bootstrapping & User-Data/Meta-Data:  
 ### Bootstrapping:
- • Refers to a self-starting process or set of commands without external input.
- • With EC2, we can bootstrap the instance (during the creation process) with custom commands (such as installing software packages, running updates, and configuring other various settings) 
+ - Refers to a self-starting process or set of commands without external input.
+ - With EC2, we can bootstrap the instance (during the creation process) with custom commands (such as installing software packages, running updates, and configuring other various settings) 
 
 ### User-Data:
- • A step/section during the EC2 instance creation process where you can include your own custom commands via a script (i.e. a bash script) 
-• Here is an example of a bash script that will automate the process of updating the yum package installer, install Apache Web Server, and start the Apache service. 
+ - A step/section during the EC2 instance creation process where you can include your own custom commands via a script (i.e. a bash script) 
+ - Here is an example of a bash script that will automate the process of updating the yum package installer, install Apache Web Server, and start the Apache service. 
 
-``` #!/bin/bash
+``` 
+ #!/bin/bash
  yum update -y
  yum install -y httpd
  service httpd start
