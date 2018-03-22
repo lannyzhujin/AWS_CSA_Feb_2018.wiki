@@ -28,7 +28,15 @@
  - An Application ELB also supports ECS Containers, HTTPS, HTTP/2, WebSockets, Access Logs, Sticky Sessions, and AWS WAF (Web Application Firewall). 
 
 ### Network ELB
+![](https://github.com/lannyzhujin/AWS_CSA_Feb_2018/blob/master/AWS_CSA-Associate/img/Network-ELB.PNG)
  - Lay 4 load balancer
+ - Ability to handle volatile workloads and scale to millions of requests per second.
+ - Support for static IP addresses for the load balancer. You can also assign one Elastic IP address per subnet enabled for the load balancer.
+ - Support for registering targets by IP address, including targets outside the VPC for the load balancer.
+ - Support for routing requests to multiple applications on a single EC2 instance. You can register each instance or IP address with the same target group using multiple ports.
+ - Support for containerized applications. Amazon Elastic Container Service (Amazon ECS) can select an unused port when scheduling a task and register the task with a target group using this port. This enables you to make efficient use of your clusters.
+ - Support for monitoring the health of each service independently, as health checks are defined at the target group level and many Amazon CloudWatch metrics are reported at the target group level. Attaching a target group to an Auto Scaling group enables you to scale each service dynamically based on demand.
+
 
 ### Other important ELB facts:
  - When used within a VPC, and ELB can act as an **internal** load balancer and load balance to internal EC2 instances on private subnets (as often done with multi-tier applications).
