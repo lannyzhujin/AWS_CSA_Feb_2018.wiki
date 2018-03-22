@@ -48,9 +48,9 @@
  - For example: If your application's demand increases un-expectantly, auto scaling can automatically scale up (add instance) to meet the demand and terminate instances when the demand decreases. • This is known as "elasticity" in the AWS environment. 
 
 ### Auto Scaling has two main components: 
- - Launch Configuration:
+ - **Launch Configuration:**
      - The EC2 "template" used when the auto scaling group needs to provision an additional instance (i.e. AMI, instance type, user-data, storage, security groups, etc) 
- - Auto Scaling Group:
+ - **Auto Scaling Group:**
      - All the rules and settings that govern if/when an EC2 instance is automatically provisioned or terminated.
          - Number of MIN & MAX allows instances
          - VPC & AZs to launch instances into
