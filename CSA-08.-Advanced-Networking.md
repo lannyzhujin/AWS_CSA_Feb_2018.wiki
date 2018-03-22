@@ -12,11 +12,13 @@
  - [Comparision of ELB products](https://amazonaws-china.com/elasticloadbalancing/details/#compare)
 
 ### Classic ELB:  
+![](https://github.com/lannyzhujin/AWS_CSA_Feb_2018/blob/master/AWS_CSA-Associate/img/Classic-ELB.PNG)
  - A "classic" elastic load balancer is designed for simple balancing of traffic to multiple EC2 instances.
  - There are no granular routing "rules" - all instances get routed to evenly, and no special routing request can be made based on specific content request from the user.
  - Classic load balancing is best used when all instances (that are being served traffic) contain the same data. 
 
 ### Application Elastic Load Balancer: 
+![](https://github.com/lannyzhujin/AWS_CSA_Feb_2018/blob/master/AWS_CSA-Associate/img/App-ELB.PNG)
  - Lay 7 load balancer
  - An "Application" elastic load balancer is designed for complex balancing of traffic to multiple EC2 instances using Content-based "rules".
  - Content-based rules (setup on the listener) can be configured using:
