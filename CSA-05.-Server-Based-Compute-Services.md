@@ -266,3 +266,7 @@ EC2 Elastic Block Store Volumes:
  - Big Data and analytics
  - Media processing workflows
  - Web Serving & Content Management 
+
+# Others
+ ### Shared responsibility model
+ - AWS is responsible for DDOS protection, port scanning protection, and ingress network filtering. You are responsible for managing security groups, applying an SSL certificate to an ELB, and the installation of custom firewall software.
