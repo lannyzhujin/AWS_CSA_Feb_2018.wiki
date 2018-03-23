@@ -151,3 +151,8 @@ Example:
  (3) After which (90 days total) I will probably never access the file again but want to keep it just in case. 
 
 ![](https://github.com/lannyzhujin/AWS_CSA_Feb_2018/blob/master/AWS_CSA-Associate/img/S3LifePolicy.PNG)
+
+# S3 Event Notifications:  
+• S3 events notifications allow you to setup automated communication between S3 and other AWS services when a selected event occurs in an S3 bucket. 
+• Common event notification triggers include: • RRSObjectLost (Used for automating the recreation of lost RRS objects) • ObjectCreated (for all or the following specific APIs called) • Put • Post • Copy • CornpleteMultiPartUpload 
+• Events notification can be sent to the following AWS services: • SNS • Lambda • SQS Queue 
