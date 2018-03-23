@@ -182,6 +182,7 @@ Cross-Origin Resource Sharing (CORS):
 
 ---
 # S3-Storage-Transit-Service
+![](https://github.com/lannyzhujin/AWS_CSA_Feb_2018/blob/master/AWS_CSA-Associate/img/S3-Storage-Transit-Service.PNG)
 ## Single Operation Upload:  
  - A single operation upload is "traditional" upload where you upload the file in one part.
  - A single operation upload can upload a file up to 5GB in size, however any file over 100MB should use multipart upload. 
