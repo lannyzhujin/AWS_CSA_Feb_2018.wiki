@@ -1,4 +1,5 @@
 # S3 Essentials:  
+![](https://github.com/lannyzhujin/AWS_CSA_Feb_2018/blob/master/AWS_CSA-Associate/img/S3.PNG)
  - As AWS' main storage service, S3 can serve many purposes when designing highly available, fault tolerant, and secure application architecture. Including:
      - Bulk (basically unlimited) static object storage
      - Various storage classes to optimize cost vs. needed object availability/durability
