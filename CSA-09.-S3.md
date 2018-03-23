@@ -50,7 +50,7 @@
      - Considered client side encryption where you encrypt the data before upload 
  - SSL terminated endpoints for the API 
 
-## S3 Folders:  
+# S3 Folders:  
  - For simplicity, S3 supports the concept of "folders".
  - This is done only as a means of grouping objects.
  - Amazon S3 does this by using key-name prefixes for objects. 
