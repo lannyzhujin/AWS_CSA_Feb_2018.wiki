@@ -190,3 +190,24 @@ Note: Both a VPG and a Customer Gateway are required to establish a VPN connecti
      - Any AWS service (for exmample, DynamoDB and Amazon S3).
  - Requires public CIDR block range.
  - And even though we are accessing public endpoints, the connection maintains consistent traffic consistency as it is sent over your dedicated network. 
+
+# Storage Gateway Essentials:  
+![](https://github.com/lannyzhujin/AWS_CSA_Feb_2018/blob/master/AWS_CSA-Associate/img/StorageGW.PNG)
+ - Storage Gateway connects local data center software appliances to cloud based storage such as Amazon S3.
+ - It does this though the Storage Gateway virtual appliance, which connects directly to your local infrastructure as a file server, a local disk volume, or as a virtual tape library (VTL).
+ - It can maintain frequently accessed data on-premises (providing low-latency performance) while storing all other data in:
+    - S3
+    - EBS
+    - Glacier
+ - Storage Gateway also integrates your data with:
+    - AWS encryption
+    - Identity management
+    - Monitoring 
+
+**Gateway-Cached Volumes** (Store on S3)
+ - Create storage volumes and mount them as iSCSI devices on the on-premise servers.
+ - The gateway will store the data written to this volume in Amazon S3 and will cache frequently access data on-premise in the storage device. 
+
+**Gateway-Stored Volumes** (Store on server)
+ - Store all the data locally (on-premise) in storage volumes.
+ - Gateway will periodically take snapshots of the data as incremental backups and stores them on Amazon S3. 
