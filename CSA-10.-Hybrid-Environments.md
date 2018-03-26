@@ -1,4 +1,5 @@
 # Route 53 Essentials:  
+![](https://github.com/lannyzhujin/AWS_CSA_Feb_2018/blob/master/AWS_CSA-Associate/img/RT53.PNG)
  - Route 53 is a domain management service (DNS hosting solution) provided by AWS.
  - Key features include:
      - Domain Registration
@@ -65,6 +66,7 @@
 **Note: For a DNS record to use an S3 bucket as an endpoint, the bucket name MUST be the same as the domain name.**
 
 ## CloudFront Essentials: 
+![](https://github.com/lannyzhujin/AWS_CSA_Feb_2018/blob/master/AWS_CSA-Associate/img/CloudFront.PNG)
  - CloudFront is a global CDN which delivers content from an "origin" location (the source of the content) to an "edge" location (AWS CDN data center).
  - A edge location allows the caching of static objects from the origin location.
  - An origin can be an:
