@@ -1,5 +1,7 @@
 # SNS
 ## SNS Essential
+![](https://github.com/lannyzhujin/AWS_CSA_Feb_2018/blob/master/AWS_CSA-Associate/img/SNS.PNG)
+
  - SNS coordinates and manages the sending and delivery of messages to specific endpoints.
  - We are able to use SNS to receive notifications when events occur in our AWS Environment.
  - SNS is integrated into many AWS services, so it is very easy to setup notifications based on events that occur in those services.
@@ -30,8 +32,12 @@ Publisher -> Topic -> Subscription
          - S3 Event
          - Cloudwatch Alarm 
 
-SQS
+# SQS
+![](https://github.com/lannyzhujin/AWS_CSA_Feb_2018/blob/master/AWS_CSA-Associate/img/SQS.PNG)
 
-SWF
 
-API Gateway
+# SWF
+![](https://github.com/lannyzhujin/AWS_CSA_Feb_2018/blob/master/AWS_CSA-Associate/img/SWF.PNG)
+
+# API Gateway
+![](https://github.com/lannyzhujin/AWS_CSA_Feb_2018/blob/master/AWS_CSA-Associate/img/APIGateWay.PNG)
