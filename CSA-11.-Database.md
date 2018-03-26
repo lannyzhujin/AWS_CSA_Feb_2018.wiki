@@ -107,3 +107,13 @@
  - Popular options like MySQL have Memcached plugins, which allow an application to easily work with ElastiCache (if using Memcached as the engine). 
 
 # Redshift
+## Redshift Essentials:  
+ • Amazon Redshift is a **petabyte-scale data warehousing service**.
+ • It is fully-managed and scalable.
+ • Generally used for big-data analytics, and it can integrate with most popular business intelligence tools, including:
+     • Jaspersoft
+     • Microstrategy
+     • Pentaho
+     • Tableau
+     • Business Objects
+     • Cognos 
