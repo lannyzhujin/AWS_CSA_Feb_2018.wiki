@@ -135,3 +135,21 @@ Publisher -> Topic -> Subscription
  - SDK generation for iOS, Android, and JavaScript
  - Supports Swagger (a very popular framework of API dev tools)
  - Request/response data transformation (i.e. JSON IN to XML OUT) 
+
+### API Gateway: CloudFront 
+- API Gateway benefits from using CloudFront infrastructure:
+    - Built in Distributed Denial of Service (DDoS) attack protection and mitigation.
+    - All CloudFront Edge Locations become entry points for your API into your back-end.
+- Summary: Benefits are reduced latency and improved projection. 
+
+### API Gateway: CloudWatch  
+- CloudWatch can be used to monitor API Gateway activity and usage.
+- Monitoring can be done on the API or Stage level. 
+- Throttling rules are monitored by CloudWatch 
+- Monitoring metrics include such statistics as: 
+    - Caching
+    - Latency
+    - Detected errors
+- Method-level metrics can be monitored. 
+- You can create CloudWatch alarms based on these metrics. 
+
