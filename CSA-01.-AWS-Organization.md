@@ -56,9 +56,9 @@ AWS Edge Location
 
 **Secure:**
 
-    Following proper security guidelines and practices to secure a system. 
+ > Following proper security guidelines and practices to secure a system. 
 
 **AWS Best Practices:**
 
-    A set of guidelines outlined by AWS that should be followed when provisioning and using their services. 
+ > A set of guidelines outlined by AWS that should be followed when provisioning and using their services. 
 
