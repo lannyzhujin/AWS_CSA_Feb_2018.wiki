@@ -60,6 +60,16 @@ Publisher -> Topic -> Subscription
  - Generally a "worker" instance will "poll" a queue to retrieve waiting messages for processing.
  - Auto Scaling can be applied based off of queue size so that if a component of your application has an increase in demand, the number of worker instances can increase. 
 
+### SQS Message:  
+ - A set of instructions that will be relayed to the "worker" instances via the SNS Queue.
+ - Can be up to 256KB of text (in any format).
+ - Each message is guaranteed to be delivered at least once:
+     - Order is not guaranteed
+     - Duplicates can occur 
+### SOS Oueue:  
+ - An queue stores messages (for up to 14 days), that can be retrieved through "polling".
+ - Queues allows components of your application to work independently of each other (decoupled environments). 
+
 ### Decoupled Architecture:  
 - Tightly Coupled System:
    - A system architecture of components that are not just linked together but are also dependent upon each other.
