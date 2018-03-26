@@ -33,27 +33,27 @@
      - Routing policy
      - Evaluate target health
 	 
-Common record types include: 
+### Common record types include: 
  - A: Used to point a domain to an IPv4 IP address.
  - AAAA: Used to point a domain to an IPv6 IP address.
  - CNAME: Used to point a host/name to another host/name.
  - MX: Used to route email (mail exchange). 
  
-Alias Record Sets:
+### Alias Record Sets:
  - Instead of an IP address (standard record sets), an alias record set contains a pointer to an AWS specific resource, such as:
      - An elastic load balancer
      - CloudFront distribution
      - Elastic Beanstalk environment
      - Amazon S3 bucket that is configured as a static website
 
-Routing Policy:
+### Routing Policy:
  - Simple: Route all traffic to one endpoint
  - Weighted: Route traffic to multiple endpoints (manual load balancing)
  - Latency: Route traffic to an endpoint based on the users latency to various endpoints
  - Failover: Route traffic to a "secondary" endpoint if the "primary" is unavailable.
  - Geolocation: Route traffic to an endpoint based on the geographical location of the user. 
 
-Evaluate Health Check:
+### Evaluate Health Check:
  - Can monitor the health of your application and trigger an action. 
 
 ## S3 for DNS Failover:  
@@ -63,3 +63,40 @@ Evaluate Health Check:
  - An S3 bucket can also be used as a primary endpoint, if you just want to host a simple static site. 
 
 **Note: For a DNS record to use an S3 bucket as an endpoint, the bucket name MUST be the same as the domain name.**
+
+## CloudFront Essentials: 
+ - CloudFront is a global CDN which delivers content from an "origin" location (the source of the content) to an "edge" location (AWS CDN data center).
+ - A edge location allows the caching of static objects from the origin location.
+ - An origin can be an:
+     - S3 bucket
+	 - Elastic Load Balancer that distributes requests among origin EC2 instances.
+ - CloudFront can integrate with Route 53 for "alternate" CNAMEs.
+     - This allows you to create a URL such as http://cdn.mydomain.com that works with your distribution. 
+
+### CloudFront Benefits:
+ - Users experience lower latency and content load time.
+ - Reduces load on your applications resources (origin services) - thus reducing cost. 
+ 
+### Updating Cached Files:
+ - Caching is done based off the object name.
+ - In order to serve a new version of an object, either create a new object with a new name or create an "invalidation" on the CloudFront distribution based off the object name.
+ - "Invalidations" have a cost, so if you have to invalidate a large CloudFront distribution then perhaps you should just create a new distribution and move DNS names.
+ - Cached objects can also be set with a specific expiration time/date, or set to not cache at all. 
+
+### Signed URLs:
+ - Signed URLs allow access to "private content" by creating a temporary, one-time-use URL based off of the number of seconds you want it to be accessible. 
+ - Signed with a X.509 certificate. 
+
+## CloudFront Origin:  
+ - An "origin" location is the source of the content (static objects).
+ - An origin can be an:
+     - S3 bucket
+	 - Elastic Load Balancer that distributes requests among origin EC2 instances.
+
+## Edge Location:  
+- An Edge Location is an AWS datacenter which does not contain AWS services.
+ - Instead, it is used to deliver content to parts of the world. 
+ 
+- An example would be CloudFront, which is a CDN:
+     - Cached items such as a PDF file can be cached on an edge location which reduces the amount of "space/time/latency" required for a request from that part of the world. 
+ 
