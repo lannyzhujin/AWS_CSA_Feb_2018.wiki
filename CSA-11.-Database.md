@@ -75,7 +75,7 @@
 # DynamoDB
 ## DynamoDB Essentials:  
  - DynamoDB is a fully-managed, NoSQL database service provided by AWS.
- - It is similar to MongoDB, but is a home-grown AWS solution.
+ - It is similar to **MongoDB**, but is a home-grown AWS solution.
  - Is schemaless, and uses a key-value store.
  - You specify the required throughput capacity, and DynamoDB does the rest (being fully-managed). 
 
