@@ -7,7 +7,9 @@
  - This service can also be used for publishing iOS/Android app notifications, and creating automation based off of notifications. 
 
 SNS Components:
+
 Publisher -> Topic -> Subscription
+
  - Topic:
      - The group of subscriptions that you send a message to.
  - Subscription:
