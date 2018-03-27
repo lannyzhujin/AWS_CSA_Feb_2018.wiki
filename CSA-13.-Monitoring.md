@@ -1,4 +1,5 @@
 # CloudWatch
+![](https://github.com/lannyzhujin/AWS_CSA_Feb_2018/blob/master/AWS_CSA-Associate/img/CloudWatch.PNG)
 ## CloudWatch Essentials:  
 
  - CloudWatch is used to monitor AWS services, such as EC2, ELB and S3.
