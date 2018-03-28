@@ -38,3 +38,9 @@ Benefits
      - PHP
      - Python
      - Ruby 
+
+## Q: How is AWS CloudFormation different from AWS Elastic Beanstalk?
+
+These services are designed to complement each other. ***AWS Elastic Beanstalk*** provides an environment to easily deploy and run applications in the cloud. It is integrated with developer tools and provides a one-stop experience for you to manage the lifecycle of your applications. ***AWS CloudFormation*** is a convenient provisioning mechanism for a broad range of AWS resources. It supports the infrastructure needs of many different types of applications such as existing enterprise applications, legacy applications, applications built using a variety of AWS resources and container-based solutions (including those built using AWS Elastic Beanstalk).
+
+AWS CloudFormation supports Elastic Beanstalk application environments as one of the AWS resource types. This allows you, for example, to create and manage an AWS Elastic Beanstalk–hosted application along with an RDS database to store the application data. In addition to RDS instances, any other supported AWS resource can be added to the group as well.
