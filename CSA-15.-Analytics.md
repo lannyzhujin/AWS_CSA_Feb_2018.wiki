@@ -37,5 +37,29 @@
  - Mobile data capture:
      - Mobile applications can push data to Kinesis from countless number of devices which makes the data available as soon as it is produced. 
 
+### Kinesis Producers:  
+ - Producers are devices that collect data for Kinesis processing.
+ - You build producers to continuously input data into a Kinesis stream.
+ - Producers can include (but not limited to):
+     - loT Sensors
+	 - Mobile devices (cell phones)
+ - You can have literally thousands of different producers and scale based on need.
+     - The more data you want to process, the more "shards" you add to your Kinesis stream.
+	 - Each "shard" can process 2MB of read data per second, and 1MB of write data per second. 
+
+### Kinesis Consumers:  
+ - Consumers consume the stream's data.
+ - This is done concurrently (multiple consumers can consume the same data at the same time).
+ - Consumers include (but are not limited to):
+     - Real-time dashboards
+	 - S3
+	 - Redshift (data warehouse)
+	 - EMR 
+
+ - Any application (one you create) can consume the streams data. 
+	 
+ - Kinesis keeps 24 hours of streaming data stored by default, but can be configured to store up 
+to 7 days. 
+
 # Elastic MapReduce
 ![](https://github.com/lannyzhujin/AWS_CSA_Feb_2018/blob/master/AWS_CSA-Associate/img/EMR.PNG)
