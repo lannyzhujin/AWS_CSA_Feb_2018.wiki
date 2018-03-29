@@ -32,7 +32,7 @@
  - Monitor instances resources and create alarms based off of usage and availability:
      - EC2 instances have "basic" monitoring which CloudWatch supports out of the box, and includes all metrics that can be monitored at the hypervisor level.
 	 - Status Checks which can automate the recovery of failed status checks by stopping and starting the instance again.
-     - EC2 metrics that include custom scripts to work with CloudWatch:
+     - EC2 metrics that include **custom scripts** to work with CloudWatch:
     	 - Disk Usage; Available Disk Space
 		 - Swap Usage; Available Swap
 		 - Memory Usage; Available Memory 
