@@ -32,7 +32,9 @@ It validates an examinee's ability to:
 
 # WhitePapers
 
-Whitepapers  |  CSA  |  CSA 2018  |  LinuxAcademy
+WhitePapers comparison table.
+
+Whitepapers  |  CSA  |  CSA (Feb-2018)  |  LinuxAcademy (Mar-2018)
 -------------|-------|------------|-----------------
 Overview of Amazon Web Services|April 2017||April 2017
 AWS Risk and Compliance|May 2017||
