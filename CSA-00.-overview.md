@@ -29,3 +29,26 @@ It validates an examinee's ability to:
  - Participate in the Linux Academy Community or start/participate in a study group 
 
 ## [The Orion Papers](https://labfiles.linuxacademy.com/aws-csa/orionpapers.html)
+
+# WhitePapers
+
+Whitepapers  |  CSA  |  CSA 2018  |  LinuxAcademy
+-------------|-------|------------|-----------------
+Overview of Amazon Web Services|April 2017||April 2017
+AWS Risk and Compliance|May 2017||
+Architecting for the cloud|Feb 2016|Feb 2016|Feb 2016
+AWS Storage Services Overview|Dec 2016||Dec 2016
+Overview of Security Processes|Jun 2016||
+AWS Well-Architected Framework||Nov 2017|
+--Cost Optimization Pillar||Nov 2017|
+--Operational Excellence Pilllar||Nov 2017|
+--Performance Efficienty Pillar||Nov 2017|
+--Reliability Pillar||Nov 2017|
+--Security Pillar||Nov 2017|
+--Serverless Applications Lens||Nov 2017|
+--High-Performance Computing Lens||Nov 2017|
+Best Practices for Amazon EMR|||Aug 2013
+Building Fault-Tolerant Application on AWS|||Oct 2011
+Using AWS for Disaster Recovery|||Oct 2014
+AWS Security Best Practices|||Aug 2016
+
