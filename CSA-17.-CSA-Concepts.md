@@ -215,6 +215,7 @@ CloudWatch Security
  - When to use CloudHSM instead of something like Key Management Service?
 	- Generally, compliance requirements require it or internal security policy require it.
 	- Not even AWS engineers have access to the keys on the CloudHSM appliance, only access to "manage" the appliance. 
+![](https://github.com/lannyzhujin/AWS_CSA_Feb_2018/blob/master/AWS_CSA-Associate/img/HSM.PNG)
 
 # Disaster Recovery:  
 
